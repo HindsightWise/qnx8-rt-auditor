@@ -1,0 +1,45 @@
+{
+  "target_os": "QNX Neutrino RTOS 8.0 (aarch64le)",
+  "tasks": [
+    {
+      "name": "rt_heartbeat_pulse",
+      "priority": 63,
+      "policy": "SCHED_FIFO",
+      "wcet_us": 120,
+      "period_us": 1000,
+      "deadline_us": 1000,
+      "aps_partition": "ControlLoop",
+      "aps_budget_pct": 45.0
+    },
+    {
+      "name": "can_bus_ingest",
+      "priority": 48,
+      "policy": "SCHED_FIFO",
+      "wcet_us": 350,
+      "period_us": 2500,
+      "deadline_us": 2000,
+      "aps_partition": "ControlLoop",
+      "aps_budget_pct": 45.0
+    },
+    {
+      "name": "slogger2_telemetry",
+      "priority": 20,
+      "policy": "SCHED_RR",
+      "wcet_us": 800,
+      "period_us": 10000,
+      "deadline_us": 8000,
+      "aps_partition": "Telemetry",
+      "aps_budget_pct": 35.0
+    },
+    {
+      "name": "diag_watchdog",
+      "priority": 10,
+      "policy": "SCHED_SPORADIC",
+      "wcet_us": 1200,
+      "period_us": 20000,
+      "deadline_us": 15000,
+      "aps_partition": "Diagnostics",
+      "aps_budget_pct": 20.0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# QNX Neutrino RTOS 8.0 Image Filesystem (mkifs) Manifest for aarch64le QEMU virt
+[virtual=aarch64le,raw] .bootstrap = {
+    startup-qemu-virt -v
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto-smp-instr -v
+}
+
+[+script] .script = {
+    slogger2 -U 21:21
+    secpolpush /etc/system/secpol.bin
+    waitfor /dev/slog2 4
+    on -u 1000:1000 /proc/boot/rt_heartbeat
+}
+
+[type=link] /bin/sh=/proc/boot/ksh
+[type=link] /dev/console=/dev/ser1
+
+[data=c]
+[perms=0755 uid=0 gid=0]
+libc.so
+libslog2.so
+libsecpol.so
+slogger2
+secpolpush
+ksh
+on
+rt_heartbeat=./rt_heartbeat
